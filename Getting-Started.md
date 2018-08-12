@@ -7,4 +7,8 @@ In addition to the resources, I also offer 2 [NIC](https://github.com/theos/theo
 
 ## Additional Configuration
 
-At this point, if you used the *creature_tweak_preferences* template you can run `$ make do`, and you’ll find your new tweaks preference bundle in Settings. If you used the *libcspreferences* template, you’ll have a few things to configure before it’s ready to use. 1 ) You’ll need to the `XXXProvider.m` & `XXXProvider.h` files from the newly created preference folder and move them to the root of your project.  2 ) Add `$(TWEAK_NAME)_LDFLAGS += -lCSPreferencesProvider` to your Makefile, to link the provider lib to your tweak. 3 ) if you don't use `$(wildcard )` for your source files in the root Makefile, you’ll need to add `XXXProvider.m` to your `[PROJECT NAME]_FILES` in the makefile. I’d recommend using a wildcard for this instead, like so `$(TWEAK_NAME)_FILES = $(wildcard *.m *.xm)` in your makefile. __NOTE: substitute XXX for the prefix you selected when creating the bundle with NIC.__
+At this point, if you used the *creature_tweak_preferences* template you can run `$ make do`, and you’ll find your new tweaks preference bundle in Settings. If you used the *libcspreferences* template, you’ll have a few things to configure before it’s ready to use. 
+1. You’ll need to the `XXXProvider.m` & `XXXProvider.h` files from the newly created preference folder and move them to the root of your project.  
+2. Add `$(TWEAK_NAME)_LDFLAGS += -lCSPreferencesProvider` to your Makefile, to link the provider lib to your tweak. 
+3. If you don't use `$(wildcard )` for your source files in the root Makefile, you’ll need to add `XXXProvider.m` to your `[PROJECT NAME]_FILES` in the makefile. I’d recommend using a wildcard for this instead, like so `$(TWEAK_NAME)_FILES = $(wildcard *.m *.xm)` in your makefile.    
+__NOTE: substitute XXX for the prefix you selected when creating the bundle with NIC.__
